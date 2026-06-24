@@ -81,7 +81,7 @@ def extract_text(pdf_path: Path) -> str:
 
 
 # ── Field extraction ──────────────────────────────────────────────────────────
-DATE_PATTERN = r"\b(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\w+ \d{1,2},?\s*\d{4}|\d{4}[\/\-\.]\d{2}[\/\-\.]\d{2})\b"
+DATE_PATTERN = r"(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\w+ \d{1,2},?\s*\d{4}|\d{4}[\/\-\.]\d{2}[\/\-\.]\d{2})"
 AMOUNT_PATTERN = r"[\$£€]?\s*(\d{1,3}(?:[,\s]\d{3})*(?:\.\d{2})?)"
 
 
@@ -102,7 +102,7 @@ def find_amount(text: str, *keywords) -> Optional[float]:
 def find_date(text: str, *keywords) -> str:
     """Search for a date near a keyword."""
     for kw in keywords:
-        pattern = rf"{re.escape(kw)}[:\s#]*({DATE_PATTERN.strip(r'b()')})"
+        pattern = rf"(?:{re.escape(kw)})[:\s#]*{DATE_PATTERN}"
         m = re.search(pattern, text, re.IGNORECASE)
         if m:
             return m.group(1).strip()
